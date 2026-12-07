@@ -164,9 +164,21 @@ body {
   <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
   <div class="bismillah-sub">In the name of Allah, the Most Gracious, the Most Merciful</div>
 
-  <div class="photo-wrap" id="photoBox">
-    <img src="photo.jpg" alt="Fathima Misriya & Jafar Sherief" onload="document.getElementById('photoBox').style.display='block'" onerror="document.getElementById('photoBox').style.display='none'">
-    <div class="photo-cap">Fathima Misriya &amp; Jafar Sherief</div>
+  <div class="std-section">
+    <div class="std-badge">Save The Date</div>
+    <img
+      src="photo.jpg"
+      alt="Fathima Misriya & Jafar Sherief Save the Date"
+      class="std-img"
+      id="stdPhoto"
+      onload="showStdPhoto()"
+      onerror="showStdPlaceholder()"
+    >
+    <div class="std-placeholder" id="stdPlaceholder" style="display:none;">
+      <div>Save the Date Photo</div>
+      <div style="font-size:0.85rem; margin-top:4px;">Upload <strong>photo.jpg</strong> to GitHub</div>
+    </div>
+    <div class="std-cap">Fathima Misriya &amp; Jafar Sherief • 03.01.2027</div>
   </div>
 
   <p class="invite-txt">
@@ -205,12 +217,6 @@ body {
     <a class="btn btn-sec" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+of+Fathima+Misriya+%26+Jafar+Sherief&dates=20270103T060000Z/20270103T093000Z&details=Nikkah+at+11:30+AM.+Venue:+Madrasa+Hall,+Kunnukara.&location=Madrasa+Hall,+Kunnukara,+Ernakulam">Save Date to Calendar</a>
     <button class="btn btn-sec" onclick="shareInvite()">Share Invitation</button>
   </div>
-
-    <div class="qr-box">
-    <div class="qr-title">Scan Invitation QR</div>
-    <img id="qrImg" alt="Invitation QR Code">
-    <div class="qr-note">Scan to open this invite</div>
-    </div>
 
   <div class="dua">
     <div class="dua-ar">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</div>
