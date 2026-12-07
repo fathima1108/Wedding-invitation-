@@ -34,7 +34,6 @@
             background-image: radial-gradient(circle at center, #6B1422 0%, #3A0910 100%);
         }
 
-        /* Welcome Envelope Overlay */
         #welcome-overlay {
             position: fixed;
             inset: 0;
@@ -46,7 +45,6 @@
             justify-content: center;
             padding: 24px;
             text-align: center;
-            transition: opacity 0.45s ease;
         }
 
         #welcome-overlay.closed {
@@ -58,7 +56,829 @@
             padding: 45px 24px;
             max-width: 440px;
             width: 100%;
-            background: rgba(45, 6, 12, 0.82);
+            background: rgba(45, 6, 12, 0.85);
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 25px rgba(197, 160, 89, 0.15);
             position: relative;
-            border-radius: 4
+            border-radius: 4px;
+        }
+
+        .welcome-bismillah {
+            font-family: 'Amiri', serif;
+            color: var(--gold-light);
+            font-size: 1.6rem;
+            margin-bottom: 18px;
+        }
+
+        .welcome-sub {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--gold-light);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .welcome-names {
+            font-family: 'Great Vibes', cursive;
+            color: #FFF;
+            font-size: 2.35rem;
+            line-height: 1.25;
+            margin-bottom: 10px;
+            white-space: nowrap;
+        }
+
+        .welcome-amp {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            font-size: 1.25rem;
+            display: block;
+            margin: 6px 0;
+        }
+
+        .welcome-date {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-light);
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            margin: 18px 0 28px;
+        }
+
+        .open-btn {
+            background: linear-gradient(135deg, #D4AF37 0%, #AA8232 100%);
+            color: #2D060C;
+            border: none;
+            padding: 15px 36px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.92rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        .music-toggle {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--maroon-main);
+            border: 1.5px solid var(--gold-primary);
+            color: var(--gold-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 900;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+        }
+
+        .music-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 16px;
+        }
+
+        .bar {
+            width: 3px;
+            background-color: var(--gold-light);
+            height: 6px;
+        }
+
+        .music-toggle.playing .bar:nth-child(1) { animation: soundBar 0.7s infinite alternate; }
+        .music-toggle.playing .bar:nth-child(2) { animation: soundBar 0.5s infinite alternate 0.2s; }
+        .music-toggle.playing .bar:nth-child(3) { animation: soundBar 0.8s infinite alternate 0.4s; }
+        .music-toggle.playing .bar:nth-child(4) { animation: soundBar 0.6s infinite alternate 0.1s; }
+
+        @keyframes soundBar {
+            0% { height: 4px; }
+            100% { height: 16px; }
+        }
+
+        .main-wrapper {
+            max-width: 620px;
+            margin: 28px auto;
+            padding: 0 14px 60px;
+        }
+
+        .invitation-card {
+            background-color: var(--cream-bg);
+            border: 2px solid var(--gold-primary);
+            border-radius: 8px;
+            padding: 44px 20px;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+            text-align: center;
+        }
+
+        .bismillah-arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.75rem;
+            color: var(--maroon-main);
+            margin-bottom: 4px;
+        }
+
+        .bismillah-eng {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            gap: 12px;
+        }
+
+        .divider-line {
+            height: 1px;
+            width: 65px;
+            background: var(--gold-primary);
+        }
+
+        .divider-diamond {
+            width: 7px;
+            height: 7px;
+            background-color: var(--gold-primary);
+            transform: rotate(45deg);
+        }
+
+        .invite-phrase {
+            font-size: 1.18rem;
+            font-style: italic;
+            color: var(--text-dark);
+            margin: 12px 0 18px;
+            line-height: 1.55;
+        }
+
+        .std-photo-box {
+            max-width: 340px;
+            margin: 18px auto 22px;
+            padding: 10px;
+            background: var(--champagne);
+            border: 1.5px solid var(--gold-primary);
+            border-radius: 8px;
+            box-shadow: 0 10px 24px rgba(74, 14, 23, 0.14);
+        }
+
+        .std-photo-label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--maroon-main);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .std-photo-img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: 4px;
+            display: block;
+        }
+
+        .std-upload-placeholder {
+            border: 1.5px dashed var(--gold-primary);
+            border-radius: 6px;
+            padding: 28px 16px;
+            background: rgba(252, 249, 242, 0.8);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .std-upload-btn {
+            background: var(--maroon-main);
+            color: var(--gold-light);
+            border: 1px solid var(--gold-primary);
+            padding: 9px 18px;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .std-hint {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .couple-section {
+            margin: 20px 0;
+            padding: 20px 8px;
+            background: rgba(245, 237, 224, 0.65);
+            border-radius: 6px;
+        }
+
+        .bride-name, .groom-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.65rem;
+            color: var(--maroon-main);
+            line-height: 1.25;
+            font-weight: 400;
+            white-space: nowrap;
+        }
+
+        .person-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .with-text {
+            font-family: 'Cinzel', serif;
+            font-size: 1.05rem;
+            color: var(--gold-primary);
+            margin: 14px 0;
+            font-weight: 600;
+            letter-spacing: 3px;
+        }
+
+        .event-details-box {
+            background-color: var(--champagne);
+            border: 1px solid rgba(197, 160, 89, 0.5);
+            border-radius: 6px;
+            padding: 26px 18px;
+            margin: 26px 0;
+        }
+
+        .insha-allah {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--maroon-main);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .date-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin: 12px 0;
+            font-family: 'Cinzel', serif;
+            color: var(--maroon-dark);
+        }
+
+        .date-side {
+            border-top: 1px solid var(--gold-primary);
+            border-bottom: 1px solid var(--gold-primary);
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            min-width: 95px;
+        }
+
+        .date-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .date-month {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: var(--maroon-main);
+        }
+
+        .date-day {
+            font-size: 2.7rem;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--maroon-main);
+            margin: 2px 0;
+        }
+
+        .date-year {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .time-row {
+            margin-top: 16px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .time-highlight {
+            color: var(--maroon-main);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+        }
+
+        .venue-block {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px dashed rgba(197, 160, 89, 0.6);
+        }
+
+        .venue-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .venue-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--maroon-main);
+        }
+
+        .venue-loc {
+            font-size: 1.05rem;
+            color: var(--text-dark);
+        }
+
+        .countdown-section {
+            margin: 28px 0;
+        }
+
+        .countdown-title {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--maroon-main);
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 380px;
+            margin: 0 auto;
+        }
+
+        .count-box {
+            background: var(--maroon-main);
+            color: #FFF;
+            padding: 12px 6px;
+            border-radius: 6px;
+            border: 1px solid var(--gold-primary);
+        }
+
+        .count-num {
+            font-family: 'Cinzel', serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            display: block;
+        }
+
+        .count-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.85);
+            margin-top: 2px;
+            display: block;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 340px;
+            margin: 26px auto 10px;
+        }
+
+        .btn-action {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 20px;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--maroon-main);
+            color: var(--gold-light);
+            border: 1.5px solid var(--gold-primary);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--maroon-main);
+            border: 1.5px solid var(--maroon-main);
+        }
+
+        .dua-box {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(197, 160, 89, 0.45);
+        }
+
+        .dua-arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.35rem;
+            color: var(--maroon-main);
+            margin-bottom: 6px;
+        }
+
+        .dua-translation {
+            font-size: 0.98rem;
+            font-style: italic;
+            color: var(--text-muted);
+            max-width: 420px;
+            margin: 0 auto 16px;
+            line-height: 1.45;
+        }
+
+        .closing-regards {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--maroon-dark);
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 480px) {
+            .welcome-names { font-size: 1.95rem; }
+            .bride-name, .groom-name { font-size: 2.15rem; }
+            .date-side { min-width: 78px; font-size: 0.75rem; padding: 5px 8px; }
+            .date-day { font-size: 2.3rem; }
+            .invitation-card { padding: 38px 14px; }
+        }
+
+        @media (max-width: 375px) {
+            .welcome-names { font-size: 1.72rem; }
+            .bride-name, .groom-name { font-size: 1.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="welcome-overlay">
+        <div class="envelope-card">
+            <div class="welcome-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+            <div class="welcome-sub">Wedding Invitation</div>
+            <div class="welcome-names">
+                Fathima Misriya
+                <span class="welcome-amp">&</span>
+                Jafar Sherief
+            </div>
+            <div class="welcome-date">03 . 01 . 2027</div>
+            <button type="button" class="open-btn" id="openInviteBtn">Open Invitation</button>
+        </div>
+    </div>
+
+    <button type="button" class="music-toggle" id="musicBtn" title="Toggle Background Music" aria-label="Toggle Background Music">
+        <div class="music-bars">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </button>
+
+    <audio id="bgSongAudio" loop preload="auto">
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="main-wrapper">
+        <div class="invitation-card">
+            <div>
+                <div class="bismillah-arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+                <div class="bismillah-eng">In the name of Allah, the Most Gracious, the Most Merciful</div>
+            </div>
+
+            <p class="invite-phrase">
+                Joyfully invite you to share in our happiness and bless us with your gracious presence as we begin our new life together
+            </p>
+
+            <div class="couple-section">
+                <h1 class="bride-name">Fathima Misriya</h1>
+                <div class="person-subtitle">Bride</div>
+
+                <div class="with-text">WITH</div>
+
+                <h1 class="groom-name">Jafar Sherief</h1>
+                <div class="person-subtitle">Groom</div>
+            </div>
+
+            <!-- Save the Date Photo Box -->
+            <div class="std-photo-box" id="stdPhotoContainer">
+                <div class="std-photo-label">Save The Date</div>
+                <img src="IMG_8631.jpg" alt="Fathima Misriya & Jafar Sherief Save The Date" class="std-photo-img" id="stdImageElement">
+
+                <div class="std-upload-placeholder" id="stdUploadBox">
+                    <label for="stdFileInput" class="std-upload-btn">+ Add Save-the-Date Photo</label>
+                    <input type="file" id="stdFileInput" accept="image/*" style="display:none;">
+                    <div class="std-hint">Upload <strong>IMG_8631.jpg</strong> to your GitHub repository to show your photo permanently to all guests.</div>
+                </div>
+            </div>
+
+            <div class="divider">
+                <div class="divider-line"></div>
+                <div class="divider-diamond"></div>
+                <div class="divider-line"></div>
+            </div>
+
+            <div class="event-details-box">
+                <div class="insha-allah">Insha Allah, on</div>
+
+                <div class="date-display">
+                    <div class="date-side">SUNDAY</div>
+                    <div class="date-center">
+                        <span class="date-month">JANUARY</span>
+                        <span class="date-day">03</span>
+                        <span class="date-year">2027</span>
+                    </div>
+                    <div class="date-side">11:30 AM</div>
+                </div>
+
+                <div class="time-row">
+                    Nikkah Ceremony at <span class="time-highlight">11:30 AM</span>
+                </div>
+
+                <div class="venue-block">
+                    <div class="venue-label">Venue & Location</div>
+                    <div class="venue-name">Madrass Hall, Kunnukara</div>
+                    <div class="venue-loc">Kunnukara, Ernakulam</div>
+                </div>
+            </div>
+
+            <div class="countdown-section">
+                <div class="countdown-title">Counting Down to the Big Day</div>
+                <div class="countdown-grid">
+                    <div class="count-box">
+                        <span class="count-num" id="days">00</span>
+                        <span class="count-label">Days</span>
+                    </div>
+                    <div class="count-box">
+                        <span class="count-num" id="hours">00</span>
+                        <span class="count-label">Hours</span>
+                    </div>
+                    <div class="count-box">
+                        <span class="count-num" id="minutes">00</span>
+                        <span class="count-label">Mins</span>
+                    </div>
+                    <div class="count-box">
+                        <span class="count-num" id="seconds">00</span>
+                        <span class="count-label">Secs</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <a href="https://www.google.com/maps/search/?api=1&query=Madrass+Hall+Kunnukara+Ernakulam" target="_blank" rel="noopener noreferrer" class="btn-action btn-primary">
+                    View Location on Map
+                </a>
+
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+of+Fathima+Misriya+%26+Jafar+Sherief&dates=20270103T060000Z/20270103T093000Z&details=Nikkah+Ceremony+of+Fathima+Misriya+and+Jafar+Sherief.+Venue:+Madrass+Hall,+Kunnukara.&location=Madrass+Hall,+Kunnukara,+Ernakulam" target="_blank" rel="noopener noreferrer" class="btn-action btn-outline">
+                    Save Date to Calendar
+                </a>
+
+                <button type="button" id="shareInviteBtn" class="btn-action btn-outline">
+                    Share Invitation
+                </button>
+            </div>
+
+            <div class="dua-box">
+                <div class="dua-arabic">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</div>
+                <div class="dua-translation">
+                    "May Allah bless you both, shower His blessings upon you, and unite you in goodness."
+                </div>
+                <div class="closing-regards">
+                    Fathima Misriya & Jafar Sherief
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const overlay = document.getElementById('welcome-overlay');
+            const openBtn = document.getElementById('openInviteBtn');
+            const musicBtn = document.getElementById('musicBtn');
+            const shareBtn = document.getElementById('shareInviteBtn');
+            const bgAudio = document.getElementById('bgSongAudio');
+
+            const stdImg = document.getElementById('stdImageElement');
+            const stdUploadBox = document.getElementById('stdUploadBox');
+            const stdFileInput = document.getElementById('stdFileInput');
+
+            if (stdImg && stdUploadBox) {
+                stdImg.addEventListener('error', function () {
+                    stdImg.style.display = 'none';
+                    stdUploadBox.style.display = 'flex';
+                });
+            }
+
+            if (stdFileInput && stdImg && stdUploadBox) {
+                stdFileInput.addEventListener('change', function (e) {
+                    const file = e.target.files && e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function (event) {
+                            stdImg.src = event.target.result;
+                            stdImg.style.display = 'block';
+                            stdUploadBox.style.display = 'none';
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+
+            let audioCtx = null;
+            let isPlaying = false;
+            let melodyInterval = null;
+            let useCustomSong = false;
+
+            const notes = [
+                261.63, 329.63, 392.00, 493.88,
+                523.25, 493.88, 392.00, 329.63,
+                220.00, 261.63, 329.63, 392.00,
+                349.23, 329.63, 293.66, 392.00
+            ];
+            let noteIndex = 0;
+
+            function playSoftNote(freq) {
+                try {
+                    if (!audioCtx || !isPlaying || useCustomSong) return;
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.06, now + 0.35);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(now);
+                    osc.stop(now + 2.5);
+                } catch (e) {}
+            }
+
+            function startSynthMelody() {
+                try {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContextClass) return;
+                    if (!audioCtx) {
+                        audioCtx = new AudioContextClass();
+                    }
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+                    if (melodyInterval) clearInterval(melodyInterval);
+
+                    playSoftNote(notes[noteIndex]);
+                    noteIndex = (noteIndex + 1) % notes.length;
+
+                    melodyInterval = setInterval(() => {
+                        if (isPlaying && !useCustomSong) {
+                            playSoftNote(notes[noteIndex]);
+                            noteIndex = (noteIndex + 1) % notes.length;
+                        }
+                    }, 1300);
+                } catch (e) {}
+            }
+
+            function startMusic() {
+                if (isPlaying) return;
+                isPlaying = true;
+                musicBtn.classList.add('playing');
+
+                if (bgAudio) {
+                    bgAudio.play().then(() => {
+                        useCustomSong = true;
+                    }).catch(() => {
+                        useCustomSong = false;
+                        startSynthMelody();
+                    });
+                } else {
+                    startSynthMelody();
+                }
+            }
+
+            function stopMusic() {
+                isPlaying = false;
+                musicBtn.classList.remove('playing');
+                if (bgAudio && !bgAudio.paused) {
+                    bgAudio.pause();
+                }
+                if (melodyInterval) {
+                    clearInterval(melodyInterval);
+                    melodyInterval = null;
+                }
+            }
+
+            function closeWelcomeCard() {
+                if (overlay) {
+                    overlay.classList.add('closed');
+                }
+                window.scrollTo(0, 0);
+                startMusic();
+            }
+
+            if (openBtn) {
+                openBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    closeWelcomeCard();
+                });
+            }
+
+            if (musicBtn) {
+                musicBtn.addEventListener('click', function () {
+                    if (isPlaying) {
+                        stopMusic();
+                    } else {
+                        startMusic();
+                    }
+                });
+            }
+
+            if (shareBtn) {
+                shareBtn.addEventListener('click', function () {
+                    const shareText = "You are cordially invited to the wedding ceremony of Fathima Misriya & Jafar Sherief on Sunday, January 3, 2027, at 11:30 AM (Inshallah) at Madrass Hall, Kunnukara.";
+                    if (navigator.share) {
+                        navigator.share({
+                            title: 'Wedding Invitation | Fathima Misriya & Jafar Sherief',
+                            text: shareText,
+                            url: window.location.href
+                        }).catch(() => {});
+                    } else {
+                        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText + " " + window.location.href)}`;
+                        window.open(whatsappUrl, '_blank');
+                    }
+                });
+            }
+
+            const weddingDate = new Date("January 3, 2027 11:30:00 GMT+0530").getTime();
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = weddingDate - now;
+
+                if (distance < 0) {
+                    document.getElementById("days").innerText = "00";
+                    document.getElementById("hours").innerText = "00";
+                    document.getElementById("minutes").innerText = "00";
+                    document.getElementById("seconds").innerText = "00";
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = String(days).padStart(2, '0');
+                document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+                document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+                document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+            }
+
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+        })();
+    </script>
+</body>
+</html>
