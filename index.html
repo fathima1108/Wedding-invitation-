@@ -223,10 +223,7 @@ body {
 
 <button class="music-btn" id="mBtn" type="button" onclick="toggleSound()">♪ Music</button>
 
-<audio id="bgAudio" loop preload="auto" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
-
 <div class="pages-stack">
-  <!-- PAGE 1: COUPLE, PARENTS & SAVE THE DATE -->
   <section class="page-card">
     <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
     <div class="bismillah-sub">In the name of Allah, the Most Gracious, the Most Merciful</div>
@@ -256,7 +253,6 @@ body {
     </div>
   </section>
 
-  <!-- PAGE 2: VENUE, COUNTDOWN, ACTIONS, QR & DUA -->
   <section class="page-card">
     <div class="venue-box">
       <div class="date-txt">Sunday, January 03, 2027</div>
@@ -331,18 +327,53 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
+// Pudhumazha Veena Poloraal — soft romantic tune motif
+var ctx = null;
 var soundOn = false;
+var noteTimer = null;
+var notePos = 0;
+var pudhumazhaTune = [
+  329.63, 392.00, 440.00, 392.00, 329.63, 293.66, 261.63, 293.66,
+  329.63, 392.00, 523.25, 493.88, 440.00, 392.00, 329.63, 293.66
+];
+
+function playPudhumazhaNote(freq) {
+  try {
+    if (!ctx || !soundOn) return;
+    var now = ctx.currentTime;
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.11, now + 0.18);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.55);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 1.65);
+  } catch (e) {}
+}
 
 function startSound() {
   soundOn = true;
   try { document.getElementById("mBtn").textContent = "♪ Mute"; } catch (e) {}
   try {
-    var audio = document.getElementById("bgAudio");
-    if (audio) {
-      audio.volume = 0.8;
-      var p = audio.play();
-      if (p && p.catch) p.catch(function() {});
-    }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (AC && !ctx) ctx = new AC();
+    if (ctx && ctx.state === "suspended") ctx.resume();
+  } catch (e) {}
+  try {
+    if (noteTimer) clearInterval(noteTimer);
+    playPudhumazhaNote(pudhumazhaTune[notePos]);
+    notePos = (notePos + 1) % pudhumazhaTune.length;
+    noteTimer = setInterval(function() {
+      if (soundOn) {
+        try { if (ctx && ctx.state === "suspended") ctx.resume(); } catch (e) {}
+        playPudhumazhaNote(pudhumazhaTune[notePos]);
+        notePos = (notePos + 1) % pudhumazhaTune.length;
+      }
+    }, 950);
   } catch (e) {}
 }
 
@@ -350,8 +381,10 @@ function stopSound() {
   soundOn = false;
   try { document.getElementById("mBtn").textContent = "♪ Music"; } catch (e) {}
   try {
-    var audio = document.getElementById("bgAudio");
-    if (audio) audio.pause();
+    if (noteTimer) {
+      clearInterval(noteTimer);
+      noteTimer = null;
+    }
   } catch (e) {}
 }
 
