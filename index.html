@@ -1,642 +1,311 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wedding Invitation | Fathima Misriya & Jafar Sherief</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Fathima Misriya & Jafar Sherief</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;1,400&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root{
+--maroon:#651c2d;
+--deep:#3d101d;
+--cream:#fff4e5;
+--gold:#c7a46a;
 }
-
-html {
-  scroll-behavior: smooth;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{
+margin:0;background:var(--cream);color:var(--maroon);
+font-family:'Playfair Display',serif;text-align:center;
 }
-
-body {
-  font-family: 'Cormorant Garamond', serif;
-  background: radial-gradient(circle at top, #6b1422, #360810);
-  color: #2c1810;
-  min-height: 100vh;
-  padding: 20px 12px 84px;
+section{
+min-height:100vh;padding:70px 20px;
+display:flex;justify-content:center;align-items:center;
+scroll-snap-align:start;
 }
-
-#welcome-overlay {
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(circle at center, #5b101c, #27050b);
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  text-align: center;
+.cover{
+background:linear-gradient(145deg,#3d101d,#78283c,#4a1424);
+color:var(--cream);
 }
-
-.welcome-box {
-  max-width: 390px;
-  width: 100%;
-  background: rgba(39, 5, 11, 0.97);
-  border: 1.5px solid #c5a059;
-  border-radius: 12px;
-  padding: 36px 22px;
-  color: #ffffff;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+.panel{
+width:100%;max-width:800px;padding:45px 25px;
+border:1px solid var(--gold);
+outline:1px solid #c7a46a55;outline-offset:8px;
+background:#fffaf0;
 }
-
-.bismillah-w {
-  font-family: 'Amiri', serif;
-  font-size: 1.5rem;
-  color: #e8d3a3;
-  margin-bottom: 10px;
+.cover .panel{background:transparent}
+.small{letter-spacing:4px;font-size:12px}
+h1,h2{font-weight:400}
+h1{font-size:clamp(30px,6vw,48px)}
+.script{
+font-family:'Great Vibes',cursive;
+font-size:clamp(45px,10vw,85px);
+line-height:1.2;margin:15px 0;
 }
-
-.tag-w {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.7rem;
-  letter-spacing: 3px;
-  color: #e8d3a3;
-  text-transform: uppercase;
-  margin-bottom: 14px;
+.names{
+font-family:'Great Vibes',cursive;
+font-size:clamp(40px,8vw,65px);
 }
-
-.names-w {
-  font-family: 'Great Vibes', cursive;
-  font-size: 2.8rem;
-  line-height: 1.15;
-  color: #ffffff;
+.gold{color:var(--gold)}
+button,.btn{
+display:inline-block;padding:14px 25px;
+border:1px solid var(--gold);border-radius:30px;
+background:var(--maroon);color:var(--cream);
+font-family:inherit;text-decoration:none;
+cursor:pointer;margin:8px;
 }
-
-.amp-w {
-  font-family: 'Cinzel', serif;
-  font-size: 1.2rem;
-  color: #c5a059;
-  display: block;
-  margin: 4px 0;
+.cream{background:var(--cream);color:var(--maroon)}
+.music{
+position:fixed;top:15px;right:15px;z-index:9;
+box-shadow:0 3px 12px #0002;
 }
-
-.date-w {
-  font-family: 'Cinzel', serif;
-  font-size: 0.9rem;
-  letter-spacing: 2px;
-  color: #e8d3a3;
-  margin: 16px 0 22px;
+.nav{
+position:fixed;bottom:12px;left:50%;transform:translateX(-50%);
+z-index:8;background:var(--maroon);padding:8px 12px;
+border-radius:30px;display:flex;gap:10px;
+white-space:nowrap;
 }
-
-.open-btn {
-  background: linear-gradient(135deg, #d4af37, #a67c2e);
-  color: #27050b;
-  border: none;
-  padding: 12px 28px;
-  border-radius: 30px;
-  font-family: 'Cinzel', serif;
-  font-weight: 700;
-  font-size: 0.85rem;
-  letter-spacing: 1.5px;
-  cursor: pointer;
+.nav a{color:white;text-decoration:none;font-size:12px}
+.parents{line-height:2.2;margin:25px 0}
+img{max-width:100%;border:1px solid var(--gold)}
+.count{
+display:flex;flex-wrap:wrap;justify-content:center;gap:12px;
+margin:30px 0;
 }
-
-.pages-stack {
-  max-width: 560px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+.count div{
+background:var(--maroon);color:var(--cream);
+padding:18px 12px;min-width:75px;border-radius:12px;
 }
-
-@keyframes cardPopUp {
-  0% {
-    opacity: 0.2;
-    transform: translateY(26px) scale(0.97);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.page-card {
-  background: #fcf9f2;
-  border: 2px solid #c5a059;
-  border-radius: 12px;
-  padding: 28px 20px;
-  text-align: center;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
-  animation: cardPopUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.card-tag {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.68rem;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: #b58d3d;
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-
-.bismillah {
-  font-family: 'Amiri', serif;
-  font-size: 1.65rem;
-  color: #6b1422;
-}
-
-.bismillah-sub {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.66rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #6e5449;
-  margin-bottom: 14px;
-}
-
-.invite-txt {
-  font-size: 1.15rem;
-  font-style: italic;
-  line-height: 1.5;
-  margin: 10px 0 14px;
-  color: #2c1810;
-}
-
-.couple-name {
-  font-family: 'Great Vibes', cursive;
-  font-size: 3rem;
-  color: #6b1422;
-  line-height: 1.1;
-}
-
-.with-lbl {
-  font-family: 'Cinzel', serif;
-  font-size: 0.9rem;
-  letter-spacing: 3px;
-  color: #b58d3d;
-  font-weight: 700;
-  margin: 8px 0;
-}
-
-.parents {
-  margin: 6px 0 12px;
-}
-
-.parents-nm {
-  font-family: 'Cinzel', serif;
-  font-size: 0.94rem;
-  font-weight: 700;
-  color: #6b1422;
-}
-
-.parents-ad {
-  font-size: 0.92rem;
-  color: #6e5449;
-  margin-top: 2px;
-}
-
-.std-section {
-  max-width: 290px;
-  margin: 8px auto 4px;
-  padding: 10px;
-  background: #ffffff;
-  border: 1.5px solid #c5a059;
-  border-radius: 8px;
-}
-
-.std-img {
-  width: 100%;
-  height: 235px;
-  object-fit: cover;
-  border-radius: 5px;
-  display: block;
-}
-
-.std-placeholder {
-  width: 100%;
-  height: 175px;
-  background: #f5ede0;
-  border: 1px dashed #c5a059;
-  border-radius: 5px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 12px;
-  color: #6b1422;
-  font-size: 0.95rem;
-  font-style: italic;
-}
-
-.std-cap {
-  font-style: italic;
-  font-size: 0.98rem;
-  color: #6e5449;
-  margin-top: 8px;
-}
-
-.venue-box {
-  background: #f5ede0;
-  border: 1px solid rgba(197, 160, 89, 0.55);
-  border-radius: 8px;
-  padding: 20px 14px;
-  margin: 6px 0 8px;
-}
-
-.date-txt {
-  font-family: 'Cinzel', serif;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #6b1422;
-}
-
-.time-txt {
-  font-size: 1.15rem;
-  font-weight: 600;
-  margin-top: 8px;
-}
-
-.hall-txt {
-  font-family: 'Cinzel', serif;
-  font-size: 1.12rem;
-  font-weight: 700;
-  color: #6b1422;
-  margin-top: 14px;
-}
-
-.cd-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  max-width: 340px;
-  margin: 12px auto 16px;
-}
-
-.cd-box {
-  background: #6b1422;
-  color: #ffffff;
-  border: 1px solid #c5a059;
-  border-radius: 6px;
-  padding: 10px 4px;
-}
-
-.cd-num {
-  font-family: 'Cinzel', serif;
-  font-size: 1.28rem;
-  font-weight: 700;
-  color: #e8d3a3;
-  display: block;
-}
-
-.cd-lbl {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.58rem;
-  text-transform: uppercase;
-}
-
-.btns {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  max-width: 310px;
-  margin: 12px auto;
-}
-
-.btn {
-  padding: 11px 16px;
-  border-radius: 28px;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.76rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.btn-main {
-  background: #6b1422;
-  color: #e8d3a3;
-  border: 1.5px solid #c5a059;
-}
-
-.btn-sec {
-  background: transparent;
-  color: #6b1422;
-  border: 1.5px solid #6b1422;
-}
-
-.qr-box {
-  margin: 14px auto;
-  padding: 14px;
-  max-width: 220px;
-  background: #ffffff;
-  border: 1px solid #c5a059;
-  border-radius: 8px;
-}
-
-.qr-title {
-  font-family: 'Cinzel', serif;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #6b1422;
-  margin-bottom: 8px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.qr-box img {
-  width: 140px;
-  height: 140px;
-  margin: 0 auto;
-  display: block;
-}
-
-.qr-note {
-  font-size: 0.82rem;
-  color: #6e5449;
-  margin-top: 6px;
-}
-
-.dua {
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(197, 160, 89, 0.45);
-}
-
-.dua-ar {
-  font-family: 'Amiri', serif;
-  font-size: 1.22rem;
-  color: #6b1422;
-  margin-bottom: 5px;
-}
-
-.dua-en {
-  font-style: italic;
-  font-size: 0.92rem;
-  color: #6e5449;
-}
-
-.music-btn {
-  position: fixed;
-  bottom: 18px;
-  right: 18px;
-  padding: 0 14px;
-  height: 44px;
-  border-radius: 22px;
-  background: #6b1422;
-  color: #e8d3a3;
-  border: 1.5px solid #c5a059;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  z-index: 900;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-}
+.count strong{display:block;font-size:28px}
 </style>
 </head>
 <body>
 
-<div id="welcome-overlay">
-  <div class="welcome-box">
-    <div class="bismillah-w">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
-    <div class="tag-w">We Are Getting Married</div>
-    <div class="names-w">Fathima Misriya<span class="amp-w">&</span>Jafar Sherief</div>
-    <div class="date-w">03 . 01 . 2027</div>
-    <button class="open-btn" type="button" onclick="openInvite()">Open Invitation</button>
-  </div>
+<button class="music" onclick="toggleMusic()" id="musicBtn">
+♫ Play Music
+</button>
+
+<audio id="music" loop>
+<source src="soft-music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1: WELCOME -->
+<section class="cover" id="home">
+<div class="panel">
+<p class="gold">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+<p class="small">A BEAUTIFUL BEGINNING</p>
+<h1>Wedding Invitation</h1>
+
+<div class="script">
+Fathima Misriya<br>
+<span class="gold">&</span><br>
+Jafar Sherief
 </div>
 
-<button class="music-btn" id="mBtn" type="button" onclick="toggleSound()">♪ Music</button>
+<p>Two souls, one journey, forever inshaAllah.</p>
 
-<div class="pages-stack">
-  <section class="page-card">
-    <div class="card-tag">Wedding Invitation</div>
-    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
-    <div class="bismillah-sub">In the name of Allah, the Most Gracious, the Most Merciful</div>
-    <p class="invite-txt">
-      We, <strong>Fathima Misriya & Jafar Sherief</strong>, joyfully invite you to celebrate with us<br>
-      as we tie the knot and begin our new life together.
-    </p>
-    <div class="couple-name">Fathima Misriya</div>
-    <div class="parents">
-      <div class="parents-nm">Daughter of Mr. Muhammadali K.S. & Mrs. Jasmine Muhammadali</div>
-      <div class="parents-ad">Kattiparambil (H), Vayalkara, Kunnukara P.O., North Paravoor</div>
-    </div>
-    <div class="with-lbl">WITH</div>
-    <div class="couple-name">Jafar Sherief</div>
-    <div class="parents">
-      <div class="parents-nm">Son of Mr. Abdul Azeez(Late) & Mrs. Nimmi Azeez</div>
-      <div class="parents-ad">Kuzhilakath (H), Chalakkal, Kuttamassery, Thottumugam P.O., Aluva</div>
-    </div>
-  </section>
+<button onclick="document.getElementById('invite').scrollIntoView()">
+Open Invitation ♡
+</button>
 
-  <section class="page-card">
-    <div class="card-tag">Save The Date</div>
-    <div class="std-section">
-      <img src="photo.jpg" alt="Fathima Misriya & Jafar Sherief Save the Date" class="std-img" id="stdPhoto" onload="photoOk()" onerror="photoFail()">
-      <div class="std-placeholder" id="stdPlaceholder" style="display:none;">
-        <div>Save the Date Photo</div>
-        <div style="font-size:0.85rem; margin-top:4px;">Upload <strong>photo.jpg</strong> to GitHub</div>
-      </div>
-      <div class="std-cap">Fathima Misriya & Jafar Sherief • 03.01.2027</div>
-    </div>
-  </section>
-
-  <section class="page-card">
-    <div class="card-tag">Date, Time & Venue</div>
-    <div class="venue-box">
-      <div class="date-txt">Sunday, January 03, 2027</div>
-      <div class="time-txt">Nikkah at <strong>11:30 AM</strong></div>
-      <div class="hall-txt">Madrasa Hall, Kunnukara</div>
-      <div class="parents-ad">Vayalkara, Kunnukara, Ernakulam</div>
-    </div>
-  </section>
-
-  <section class="page-card">
-    <div class="card-tag">Countdown & Details</div>
-    <div class="cd-grid">
-      <div class="cd-box"><span class="cd-num" id="d">00</span><span class="cd-lbl">Days</span></div>
-      <div class="cd-box"><span class="cd-num" id="h">00</span><span class="cd-lbl">Hours</span></div>
-      <div class="cd-box"><span class="cd-num" id="m">00</span><span class="cd-lbl">Mins</span></div>
-      <div class="cd-box"><span class="cd-num" id="s">00</span><span class="cd-lbl">Secs</span></div>
-    </div>
-
-    <div class="btns">
-      <a class="btn btn-sec" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+of+Fathima+Misriya+%26+Jafar+Sherief&dates=20270103T060000Z/20270103T093000Z&details=Nikkah+at+11:30+AM.+Venue:+Madrasa+Hall,+Kunnukara.&location=Madrasa+Hall,+Kunnukara,+Ernakulam">Save Date to Calendar</a>
-      <a class="btn btn-main" id="mapLink" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Madrasa+Hall+Kunnukara+Vayalkara+Ernakulam">View Location on Map</a>
-      <button class="btn btn-sec" type="button" onclick="shareInvite()">Share Invitation</button>
-    </div>
-
-    <div class="qr-box">
-      <div class="qr-title">Scan Invitation QR</div>
-      <img id="qrImg" alt="Invitation QR Code">
-      <div class="qr-note">Scan to open this invite</div>
-    </div>
-
-    <div class="dua">
-      <div class="dua-ar">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</div>
-      <div class="dua-en">"May Allah bless you both, shower His blessings upon you, and unite you in goodness."</div>
-    </div>
-  </section>
+<p class="gold">Scroll to explore our special day</p>
 </div>
+</section>
+
+<!-- PAGE 2: INVITATION -->
+<section id="invite">
+<div class="panel">
+<p class="small gold">WITH THE BLESSINGS OF ALLAH</p>
+<h1 class="script">Nikah Invitation</h1>
+
+<p>
+Together with our families,<br>
+we joyfully invite you to celebrate<br>
+the beginning of our beautiful journey.
+</p>
+
+<div class="names">
+Fathima Misriya<br>
+<span class="gold">&</span><br>
+Jafar Sherief
+</div>
+
+<p class="gold">JANUARY 3 · 2027</p>
+
+<button class="cream" onclick="go('parents')">
+Meet Our Families ↓
+</button>
+</div>
+</section>
+
+<!-- PAGE 3: PARENTS -->
+<section id="parents">
+<div class="panel">
+<h1 class="script">With our families</h1>
+
+<div class="parents">
+<p><span class="gold">Bride's Parents</span><br>
+Mr. Muhammadali<br>
+& Mrs. Jasmine Muhammadali</p>
+
+<hr style="width:50%;border-color:#c7a46a">
+
+<p><span class="gold">Groom's Parents</span><br>
+Mr. Abdul Azeez (Late)<br>
+& Mrs. Nimmi Azeez</p>
+</div>
+
+<p>With love, duas and blessings,<br>
+our families invite you to share our happiness.</p>
+
+<button onclick="go('save')">Save the Date ↓</button>
+</div>
+</section>
+
+<!-- PAGE 4: SAVE THE DATE -->
+<section id="save">
+<div class="panel">
+<p class="small gold">PLEASE SAVE OUR DATE</p>
+<h1 class="script">Save the Date</h1>
+
+<div class="names">
+Fathima Misriya<br>&<br>Jafar Sherief
+</div>
+
+<h2>Sunday · January 3 · 2027</h2>
+
+<img src="save-the-date.png"
+alt="Fathima Misriya and Jafar Sherief Save the Date">
+
+<br>
+
+<a class="btn cream" href="save-the-date.png" download>
+Download Save the Date Photo
+</a>
+
+<button onclick="go('details')">Date & Location ↓</button>
+</div>
+</section>
+
+<!-- PAGE 5: DETAILS -->
+<section id="details">
+<div class="panel">
+<h1 class="script">The Special Day</h1>
+
+<p class="gold">NIKKAH CEREMONY</p>
+<h2>Sunday, January 3, 2027</h2>
+<h1>11:30 AM</h1>
+
+<p>
+<strong>Venue</strong><br>
+Madrasa Hall Kunnukara
+</p>
+
+<a class="btn"
+href="https://maps.app.goo.gl/TBvnGJRirqFqCJp6A?g_st=aw"
+target="_blank">
+📍 Open Google Maps
+</a>
+
+<br>
+
+<button onclick="addCalendar()">♡ Add to Calendar</button>
+
+<button onclick="go('countdown')">Countdown ↓</button>
+</div>
+</section>
+
+<!-- PAGE 6: COUNTDOWN -->
+<section id="countdown" class="cover">
+<div class="panel">
+<p class="gold">OUR FOREVER BEGINS</p>
+<h1 class="script">Counting Down</h1>
+
+<div class="count">
+<div><strong id="days">0</strong>Days</div>
+<div><strong id="hours">0</strong>Hours</div>
+<div><strong id="mins">0</strong>Minutes</div>
+<div><strong id="secs">0</strong>Seconds</div>
+</div>
+
+<p>Until our Nikah, InshaAllah ♡</p>
+
+<div class="names">Fathima & Jafar</div>
+
+<p class="gold">May Allah bless our union with barakah.</p>
+
+<button class="cream" onclick="go('home')">Back to Beginning ↑</button>
+</div>
+</section>
+
+<nav class="nav">
+<a href="#home">Home</a>
+<a href="#invite">Invite</a>
+<a href="#parents">Parents</a>
+<a href="#save">Photo</a>
+<a href="#details">Venue</a>
+<a href="#countdown">Countdown</a>
+</nav>
 
 <script>
-function photoOk() {
-  try {
-    document.getElementById("stdPhoto").style.display = "block";
-    document.getElementById("stdPlaceholder").style.display = "none";
-  } catch (e) {}
+function go(id){
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
 
-function photoFail() {
-  try {
-    document.getElementById("stdPhoto").style.display = "none";
-    document.getElementById("stdPlaceholder").style.display = "flex";
-  } catch (e) {}
+// Countdown
+const wedding=new Date("2027-01-03T11:30:00+05:30").getTime();
+
+function update(){
+ let d=Math.max(0,wedding-Date.now());
+ document.getElementById("days").textContent=Math.floor(d/86400000);
+ document.getElementById("hours").textContent=Math.floor(d/3600000)%24;
+ document.getElementById("mins").textContent=Math.floor(d/60000)%60;
+ document.getElementById("secs").textContent=Math.floor(d/1000)%60;
 }
+update();
+setInterval(update,1000);
 
-function twoDigits(n) {
-  return n < 10 ? "0" + n : "" + n;
-}
+// Music toggle
+async function toggleMusic(){
+ const m=document.getElementById("music");
+ const b=document.getElementById("musicBtn");
 
-function updateCountdown() {
-  try {
-    var target = new Date("2027-01-03T11:30:00+05:30").getTime();
-    var diff = target - Date.now();
-    if (isNaN(diff) || diff < 0) {
-      diff = 0;
-    }
-
-    var days = Math.floor(diff / 86400000);
-    var hours = Math.floor((diff % 86400000) / 3600000);
-    var mins = Math.floor((diff % 3600000) / 60000);
-    var secs = Math.floor((diff % 60000) / 1000);
-
-    document.getElementById("d").textContent = twoDigits(days);
-    document.getElementById("h").textContent = twoDigits(hours);
-    document.getElementById("m").textContent = twoDigits(mins);
-    document.getElementById("s").textContent = twoDigits(secs);
-  } catch (e) {}
-}
-
-updateCountdown();
-setInterval(updateCountdown, 1000);
-
-var audioCtx = null;
-var soundOn = false;
-var tuneTimer = null;
-var tuneStep = 0;
-var softNotes = [329.63, 293.66, 261.63, 293.66, 329.63, 392.00, 329.63, 293.66, 261.63, 220.00, 261.63, 293.66, 329.63, 293.66, 261.63, 261.63];
-
-function playSoftNote(freq) {
-  try {
-    if (!audioCtx || !soundOn) {
-      return;
-    }
-    var now = audioCtx.currentTime;
-    var osc = audioCtx.createOscillator();
-    var gain = audioCtx.createGain();
-
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(freq, now);
-
-    gain.gain.setValueAtTime(0.0005, now);
-    gain.gain.linearRampToValueAtTime(0.14, now + 0.25);
-    gain.gain.exponentialRampToValueAtTime(0.0005, now + 1.8);
-
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-
-    osc.start(now);
-    osc.stop(now + 1.9);
-  } catch (e) {}
-}
-
-function startSound() {
-  soundOn = true;
-  try {
-    document.getElementById("mBtn").textContent = "♪ Mute";
-  } catch (e) {}
-
-  try {
-    var AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (AudioContextClass && !audioCtx) {
-      audioCtx = new AudioContextClass();
-    }
-    if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume().catch(function() {});
-    }
-  } catch (e) {}
-
-  try {
-    if (tuneTimer) {
-      clearInterval(tuneTimer);
-    }
-    playSoftNote(softNotes[tuneStep]);
-    tuneStep = (tuneStep + 1) % softNotes.length;
-
-    tuneTimer = setInterval(function() {
-      if (soundOn) {
-        try {
-          if (audioCtx && audioCtx.state === "suspended") {
-            audioCtx.resume().catch(function() {});
-          }
-        } catch (e) {}
-        playSoftNote(softNotes[tuneStep]);
-        tuneStep = (tuneStep + 1) % softNotes.length;
-      }
-    }, 1250);
-  } catch (e) {}
-}
-
-function stopSound() {
-  soundOn = false;
-  try {
-    document.getElementById("mBtn").textContent = "♪ Music";
-  } catch (e) {}
-
-  try {
-    if (tuneTimer) {
-      clearInterval(tuneTimer);
-      tuneTimer = null;
-    }
-  } catch (e) {}
-}
-
-function toggleSound() {
-  if (soundOn) {
-    stopSound();
-  } else {
-    startSound();
+ if(m.paused){
+  try{
+   await m.play();
+   b.textContent="♫ Pause Music";
+  }catch(e){
+   alert("Upload soft-music.mp3 to your GitHub repository first.");
   }
+ }else{
+  m.pause();
+  b.textContent="♫ Play Music";
+ }
 }
 
-function openInvite() {
-  try {
-    document.getElementById("welcome-overlay").style.display = "none";
-  } catch (e) {}
-  startSound();
-}
+// Calendar event
+function addCalendar(){
+ const text=`BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+DTSTART:20270103T060000Z
+DTEND:20270103T070000Z
+SUMMARY:Nikah - Fathima Misriya & Jafar Sherief
+LOCATION:Madrasa Hall Kunnukara
+DESCRIPTION:Wedding invitation
+END:VEVENT
+END:VCALENDAR`;
 
-try {
-  var inviteUrl = window.location.href || "https://ma1108.github.io/";
-  document.getElementById("qrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(inviteUrl);
-} catch (e) {}
-
-function shareInvite() {
-  try {
-    var shareText = "We, Fathima Misriya & Jafar Sherief, invite you to our wedding on Sunday, January 3, 2027, at 11:30 AM at Madrasa Hall, Kunnukara.";
-    if (navigator.share) {
-      navigator.share({
-        title: "Wedding Invitation",
-        text: shareText,
-        url: window.location.href
-      }).catch(function() {});
-    } else {
-      window.open("https://wa.me/?text=" + encodeURIComponent(shareText + " " + window.location.href), "_blank");
-    }
-  } catch (e) {}
+ const blob=new Blob([text],{type:"text/calendar"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="Fathima-Jafar-Nikah.ics";
+ a.click();
+ URL.revokeObjectURL(url);
 }
 </script>
 </body>
