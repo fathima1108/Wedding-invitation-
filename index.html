@@ -18,18 +18,17 @@ body {
   position: fixed;
   inset: 0;
   background: radial-gradient(circle at center, #5b101c, #27050b);
-  z-index: 999;
+  z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
   text-align: center;
 }
-#welcome-overlay.hide { display: none; }
 .welcome-box {
   max-width: 390px;
   width: 100%;
-  background: rgba(39, 5, 11, 0.94);
+  background: rgba(39, 5, 11, 0.96);
   border: 1.5px solid #c5a059;
   border-radius: 10px;
   padding: 36px 22px;
@@ -196,13 +195,13 @@ body {
     <div class="tag-w">We Are Getting Married</div>
     <div class="names-w">Fathima Misriya<span class="amp-w">&</span>Jafar Sherief</div>
     <div class="date-w">03 . 01 . 2027</div>
-    <button class="open-btn" id="openBtn">Open Invitation</button>
+    <button class="open-btn" type="button" onclick="handleOpenClick()">Open Invitation</button>
   </div>
 </div>
 
-<button class="music-btn" id="mBtn">♪ Music</button>
+<button class="music-btn" id="mBtn" type="button" onclick="handleMusicClick()">♪ Music</button>
 
-<audio id="weddingAudio" loop preload="auto">
+<audio id="bgSong" loop preload="auto">
   <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-piano-108998.mp3" type="audio/mpeg">
 </audio>
 
@@ -229,7 +228,7 @@ body {
 
   <section class="page-card">
     <div class="std-section">
-      <img src="photo.jpg" alt="Fathima Misriya & Jafar Sherief Save the Date" class="std-img" id="stdPhoto">
+      <img src="photo.jpg" alt="Fathima Misriya & Jafar Sherief Save the Date" class="std-img" id="stdPhoto" onload="onPhotoLoad()" onerror="onPhotoError()">
       <div class="std-placeholder" id="stdPlaceholder" style="display:none;">
         <div>Save the Date Photo</div>
         <div style="font-size:0.85rem; margin-top:4px;">Upload <strong>photo.jpg</strong> to GitHub</div>
@@ -261,7 +260,7 @@ body {
   <section class="page-card">
     <div class="btns">
       <a class="btn btn-main" id="mapLink" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Madrasa+Hall+Kunnukara+Vayalkara+Ernakulam">View Location on Map</a>
-      <button class="btn btn-sec" id="shareBtn">Share Invitation</button>
+      <button class="btn btn-sec" type="button" onclick="handleShare()">Share Invitation</button>
     </div>
 
     <div class="qr-box">
@@ -278,106 +277,95 @@ body {
 </div>
 
 <script>
-(function() {
-  var stdPhoto = document.getElementById("stdPhoto");
-  var stdPlaceholder = document.getElementById("stdPlaceholder");
-  if (stdPhoto && stdPlaceholder) {
-    stdPhoto.onload = function() {
-      stdPhoto.style.display = "block";
-      stdPlaceholder.style.display = "none";
-    };
-    stdPhoto.onerror = function() {
-      stdPhoto.style.display = "none";
-      stdPlaceholder.style.display = "flex";
-    };
+function onPhotoLoad() {
+  var img = document.getElementById("stdPhoto");
+  var ph = document.getElementById("stdPlaceholder");
+  if (img) img.style.display = "block";
+  if (ph) ph.style.display = "none";
+}
+
+function onPhotoError() {
+  var img = document.getElementById("stdPhoto");
+  var ph = document.getElementById("stdPlaceholder");
+  if (img) img.style.display = "none";
+  if (ph) ph.style.display = "flex";
+}
+
+var songPlaying = false;
+
+function handleOpenClick() {
+  var ov = document.getElementById("welcome-overlay");
+  if (ov) ov.style.display = "none";
+  startBgSong();
+}
+
+function startBgSong() {
+  songPlaying = true;
+  var btn = document.getElementById("mBtn");
+  if (btn) btn.textContent = "♪ Mute";
+  var audio = document.getElementById("bgSong");
+  if (audio) {
+    audio.volume = 0.7;
+    try {
+      var res = audio.play();
+      if (res && res.catch) res.catch(function() {});
+    } catch (e) {}
   }
+}
 
-  var pageUrl = window.location.href || "https://ma1108.github.io/";
-  var mapsUrl = "https://www.google.com/maps/search/?api=1&query=Madrasa+Hall+Kunnukara+Vayalkara+Ernakulam";
-  var mapLink = document.getElementById("mapLink");
-  var qrImg = document.getElementById("qrImg");
-  if (mapLink) mapLink.href = mapsUrl;
-  if (qrImg) qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(pageUrl);
-
-  var audioEl = document.getElementById("weddingAudio");
-  var mBtn = document.getElementById("mBtn");
-  var playing = false;
-
-  function playMusic() {
-    playing = true;
-    if (mBtn) mBtn.textContent = "♪ Mute";
-    if (audioEl) {
-      audioEl.volume = 0.7;
-      var p = audioEl.play();
-      if (p && p.catch) p.catch(function() {});
-    }
+function stopBgSong() {
+  songPlaying = false;
+  var btn = document.getElementById("mBtn");
+  if (btn) btn.textContent = "♪ Music";
+  var audio = document.getElementById("bgSong");
+  if (audio) {
+    try { audio.pause(); } catch (e) {}
   }
+}
 
-  function pauseMusic() {
-    playing = false;
-    if (mBtn) mBtn.textContent = "♪ Music";
-    if (audioEl) audioEl.pause();
+function handleMusicClick() {
+  if (songPlaying) stopBgSong();
+  else startBgSong();
+}
+
+function runCountdown() {
+  var targetMs = new Date("2027-01-03T11:30:00+05:30").getTime();
+  var nowMs = Date.now();
+  var diff = targetMs - nowMs;
+  if (isNaN(diff) || diff < 0) diff = 0;
+
+  var days = Math.floor(diff / 86400000);
+  var hours = Math.floor((diff % 86400000) / 3600000);
+  var mins = Math.floor((diff % 3600000) / 60000);
+  var secs = Math.floor((diff % 60000) / 1000);
+
+  var dEl = document.getElementById("d");
+  var hEl = document.getElementById("h");
+  var mEl = document.getElementById("m");
+  var sEl = document.getElementById("s");
+
+  if (dEl) dEl.textContent = days < 10 ? "0" + days : String(days);
+  if (hEl) hEl.textContent = hours < 10 ? "0" + hours : String(hours);
+  if (mEl) mEl.textContent = mins < 10 ? "0" + mins : String(mins);
+  if (sEl) sEl.textContent = secs < 10 ? "0" + secs : String(secs);
+}
+
+runCountdown();
+setInterval(runCountdown, 1000);
+
+var qr = document.getElementById("qrImg");
+if (qr) {
+  qr.src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(window.location.href || "https://ma1108.github.io/");
+}
+
+function handleShare() {
+  var msg = "We, Fathima Misriya & Jafar Sherief, invite you to our wedding on Sunday, January 3, 2027, at 11:30 AM at Madrasa Hall, Kunnukara.";
+  if (navigator.share) {
+    navigator.share({ title: "Wedding Invitation", text: msg, url: window.location.href }).catch(function() {});
+  } else {
+    window.open("https://wa.me/?text=" + encodeURIComponent(msg + " " + window.location.href), "_blank");
   }
-
-  var openBtn = document.getElementById("openBtn");
-  var overlay = document.getElementById("welcome-overlay");
-  if (openBtn) {
-    openBtn.addEventListener("click", function() {
-      if (overlay) overlay.classList.add("hide");
-      playMusic();
-    });
-  }
-
-  if (mBtn) {
-    mBtn.addEventListener("click", function() {
-      if (playing) pauseMusic();
-      else playMusic();
-    });
-  }
-
-  function setCdText(id, val) {
-    var el = document.getElementById(id);
-    if (el) el.textContent = val;
-  }
-
-  function tickCountdown() {
-    var now = new Date();
-    var target = new Date("2027/01/03 11:30:00");
-    var diff = target.getTime() - now.getTime();
-    if (isNaN(diff) || diff <= 0) {
-      setCdText("d", "00");
-      setCdText("h", "00");
-      setCdText("m", "00");
-      setCdText("s", "00");
-      return;
-    }
-    var totalSecs = Math.floor(diff / 1000);
-    var days = Math.floor(totalSecs / 86400);
-    var hours = Math.floor((totalSecs % 86400) / 3600);
-    var mins = Math.floor((totalSecs % 3600) / 60);
-    var secs = totalSecs % 60;
-
-    setCdText("d", days < 10 ? "0" + days : String(days));
-    setCdText("h", hours < 10 ? "0" + hours : String(hours));
-    setCdText("m", mins < 10 ? "0" + mins : String(mins));
-    setCdText("s", secs < 10 ? "0" + secs : String(secs));
-  }
-
-  tickCountdown();
-  setInterval(tickCountdown, 1000);
-
-  var shareBtn = document.getElementById("shareBtn");
-  if (shareBtn) {
-    shareBtn.addEventListener("click", function() {
-      var msg = "We, Fathima Misriya & Jafar Sherief, invite you to our wedding on Sunday, January 3, 2027, at 11:30 AM at Madrasa Hall, Kunnukara.";
-      if (navigator.share) {
-        navigator.share({ title: "Wedding Invitation", text: msg, url: window.location.href }).catch(function() {});
-      } else {
-        window.open("https://wa.me/?text=" + encodeURIComponent(msg + " " + window.location.href), "_blank");
-      }
-    });
-  }
-})();
+}
 </script>
 </body>
 </html>
