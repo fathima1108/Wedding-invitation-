@@ -7,14 +7,15 @@
 
 <title>Fathima Misriya & Jafar Sherief</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --maroon:#681b2d;
-  --cream:#fff9f0;
-  --gold:#c4a46b;
-  --text:#513b36;
+  --wine:#5d1024;
+  --wine2:#390a17;
+  --cream:#fff8ed;
+  --gold:#c9a365;
+  --text:#49352e;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -24,141 +25,230 @@ body{
   color:var(--text);
   font-family:'Playfair Display',serif;
 }
-section{
-  padding:65px 20px;
-  text-align:center;
-}
+button,a{cursor:pointer}
+.hidden{display:none!important}
+
+/* HOMEPAGE */
 .hero{
   min-height:100vh;
-  background:var(--maroon);
-  color:var(--cream);
+  min-height:100svh;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:25px;
+  text-align:center;
+  padding:45px 22px;
+  color:var(--cream);
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 40%,#70182d 0%,#5d1024 55%,#390a17 100%);
 }
-.hero-inner{max-width:650px}
-.arabic{color:var(--gold);font-size:21px}
+.hero:before{
+  content:"";
+  position:absolute;
+  inset:15px;
+  border:1px solid #c9a36535;
+  pointer-events:none;
+}
+.hero-inner{
+  width:100%;
+  max-width:650px;
+  position:relative;
+  z-index:1;
+}
+.arabic{
+  color:var(--gold);
+  font-size:clamp(20px,5vw,28px);
+  margin-bottom:32px;
+}
 .label{
   font:10px Montserrat,sans-serif;
-  letter-spacing:4px;
+  letter-spacing:5px;
   color:var(--gold);
-  margin:25px 0;
+  line-height:2;
+}
+.invite-text{
+  font-style:italic;
+  font-size:19px;
+  margin:28px 0;
 }
 .script{
   font-family:'Great Vibes',cursive;
   font-weight:400;
-  font-size:clamp(48px,11vw,78px);
+  font-size:clamp(48px,11vw,82px);
+  line-height:1.15;
   margin:20px 0;
 }
 .names{
   font-family:'Great Vibes',cursive;
-  font-size:clamp(42px,9vw,65px);
+  font-size:clamp(43px,10vw,72px);
   line-height:1.25;
 }
 .gold{color:var(--gold)}
-button,a{cursor:pointer}
-.open{
-  padding:14px 35px;
-  border:1px solid var(--gold);
-  border-radius:30px;
-  color:white;
-  background:transparent;
-  margin:25px 0;
-  letter-spacing:1px;
+.ornament{
+  color:var(--gold);
+  margin:23px 0;
+  font-size:20px;
+  letter-spacing:6px;
 }
-.open:hover{background:var(--gold);color:var(--maroon)}
-.hidden{display:none}
-.card{
-  max-width:700px;
-  margin:auto;
-  padding:30px 24px;
-  background:#fffdf8;
+.date-cover{
+  letter-spacing:4px;
+  font-size:13px;
+  margin:27px 0;
+}
+.open{
+  background:transparent;
+  color:var(--cream);
   border:1px solid var(--gold);
-  border-radius:18px;
+  border-radius:50px;
+  padding:17px 35px;
+  letter-spacing:2px;
+  font:11px Montserrat,sans-serif;
+  transition:.3s;
+  margin:15px 0;
+}
+.open:hover{
+  background:var(--gold);
+  color:var(--wine);
+}
+.scroll-hint{
+  font-size:13px;
+  font-style:italic;
+  color:#dfc69e;
+  margin-top:30px;
+}
+
+/* FLOATING MUSIC BUTTON */
+.music{
+  position:fixed;
+  right:16px;
+  bottom:22px;
+  z-index:100;
+  background:var(--wine);
+  color:var(--cream);
+  border:1px solid var(--gold);
+  border-radius:40px;
+  padding:14px 20px;
+  box-shadow:0 5px 20px #0002;
+  font:12px Montserrat,sans-serif;
+}
+
+/* INVITATION */
+.pages{
+  background:var(--wine);
+  padding:25px 0 55px;
+}
+section{
+  padding:30px 18px;
+  scroll-margin-top:15px;
+}
+.card{
+  width:100%;
+  max-width:720px;
+  margin:auto;
+  padding:28px;
+  background:var(--cream);
+  border:1px solid var(--gold);
+  border-radius:20px;
+  text-align:center;
+}
+.inner{
+  border:1px solid #d8c49c;
+  border-radius:14px;
+  padding:28px 17px;
+}
+h2{
+  font-weight:400;
+  font-size:30px;
+}
+p{line-height:1.8}
+.subtitle{
+  font:10px Montserrat,sans-serif;
+  letter-spacing:3px;
+  color:#98733f;
 }
 .photo{
   width:100%;
+  height:auto;
   display:block;
   border-radius:10px;
-  margin:25px auto;
+  border:1px solid var(--gold);
+  margin:25px auto 15px;
 }
 .caption{
+  font-size:19px;
   font-style:italic;
-  color:#88766b;
-  font-size:18px;
+  color:#87776b;
 }
 .family{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:15px;
-  line-height:1.8;
+  gap:20px;
+  margin-top:25px;
+  line-height:1.9;
 }
-.date{
-  font-size:clamp(22px,5vw,30px);
-  color:var(--maroon);
+.family p{font-size:18px}
+.wedding-date{
+  color:var(--wine);
+  font-size:clamp(23px,6vw,34px);
 }
-.details{line-height:1.9}
+.venue{
+  font-size:25px;
+  color:var(--wine);
+}
 .countdown{
   display:grid;
   grid-template-columns:repeat(4,1fr);
-  gap:10px;
-  margin:30px 0;
+  gap:9px;
+  margin:28px 0;
 }
-.count{
-  background:var(--maroon);
-  color:white;
-  padding:15px 4px;
-  border-radius:9px;
+.countbox{
+  background:var(--wine);
   border:1px solid var(--gold);
+  border-radius:10px;
+  padding:15px 3px;
+  color:white;
 }
-.count strong{
+.countbox strong{
   display:block;
-  font-size:clamp(23px,6vw,35px);
-  color:#f0d9aa;
+  color:#efd6a5;
+  font-size:clamp(24px,6vw,38px);
   font-weight:400;
 }
-.count span{
-  font:10px Montserrat,sans-serif;
+.countbox span{
+  font:9px Montserrat,sans-serif;
+  letter-spacing:1px;
 }
 .action{
   display:block;
   width:100%;
-  padding:16px;
-  margin:12px 0;
-  border:1px solid var(--maroon);
-  border-radius:35px;
+  padding:17px 12px;
+  margin:13px 0;
   text-decoration:none;
-  color:var(--maroon);
+  text-align:center;
+  color:var(--wine);
   background:transparent;
-  font:12px Montserrat,sans-serif;
-  letter-spacing:1px;
+  border:1px solid var(--wine);
+  border-radius:50px;
+  font:11px Montserrat,sans-serif;
+  letter-spacing:1.5px;
 }
 .action.primary{
-  background:var(--maroon);
-  color:white;
-}
-.music{
-  position:fixed;
-  right:15px;
-  bottom:20px;
-  z-index:9;
-  background:var(--maroon);
-  color:white;
-  border:1px solid var(--gold);
-  border-radius:30px;
-  padding:13px 20px;
+  background:var(--wine);
+  color:var(--cream);
 }
 footer{
   text-align:center;
-  background:var(--maroon);
-  color:#f2dfbb;
+  color:#e7cfa5;
   padding:45px 20px;
 }
-@media(max-width:450px){
-  .family{grid-template-columns:1fr}
-  .card{padding:24px 16px}
-  .countdown{gap:6px}
+@media(max-width:440px){
+  .card{padding:18px}
+  .inner{padding:24px 12px}
+  .family{grid-template-columns:1fr;gap:8px}
+  .countdown{gap:5px}
+  .countbox{padding:13px 2px}
+  .countbox span{font-size:8px}
 }
 </style>
 </head>
@@ -169,11 +259,13 @@ footer{
 <header class="hero" id="home">
 <div class="hero-inner">
 
-<div class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+<div class="arabic">
+بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+</div>
 
 <div class="label">TOGETHER WITH OUR FAMILIES</div>
 
-<p style="font-style:italic">We invite you to celebrate</p>
+<p class="invite-text">We invite you to celebrate</p>
 
 <h1 class="script">The Wedding Of</h1>
 
@@ -183,32 +275,58 @@ Fathima Misriya<br>
 Jafar Sherief
 </div>
 
-<p style="letter-spacing:3px">JANUARY 03 · 2027</p>
+<div class="date-cover">JANUARY 03 · 2027</div>
+
+<div class="ornament">— ❦ —</div>
 
 <button class="open" onclick="openInvitation()">
 OPEN INVITATION ♡
 </button>
 
-<p style="font-size:12px;color:#e5cda4">
+<div class="scroll-hint">
 A beautiful beginning · Scroll to explore
-</p>
+</div>
 
 </div>
 </header>
 
-<main id="invitation" class="hidden">
+<!-- INVITATION CONTENT -->
+<main id="pages" class="pages hidden">
 
-<!-- INVITATION -->
+<!-- COUPLE PHOTO -->
 <section>
 <div class="card">
-<div class="label">A NEW BEGINNING</div>
+<div class="inner">
 
-<h2 class="script">Our Invitation</h2>
+<div class="subtitle">SAVE THE DATE</div>
+
+<img src="photo.jpg"
+class="photo"
+alt="Fathima Misriya and Jafar Sherief">
+
+<div class="caption">
+Fathima Misriya & Jafar Sherief · 03.01.2027
+</div>
+
+<div class="ornament">✧</div>
+
+</div>
+</div>
+</section>
+
+<!-- INVITATION MESSAGE -->
+<section>
+<div class="card">
+<div class="inner">
+
+<div class="subtitle">ALHAMDULILLAH</div>
+
+<h2 class="script">A New Beginning</h2>
 
 <p>
 With hearts full of gratitude to Allah,<br>
 we joyfully invite you to witness<br>
-and be a part of our beautiful journey.
+the beginning of our beautiful journey.
 </p>
 
 <div class="names">
@@ -217,22 +335,12 @@ Fathima Misriya<br>
 Jafar Sherief
 </div>
 
-<p class="gold">Alhamdulillah</p>
-</div>
-</section>
+<div class="ornament">❦</div>
 
-<!-- PHOTO -->
-<section>
-<div class="card">
-<div class="label">PLEASE SAVE OUR DATE</div>
+<p style="font-style:italic">
+Your presence and duas mean the world to us.
+</p>
 
-<h2 class="script">A Moment Forever</h2>
-
-<img src="photo.jpg" class="photo"
-alt="Fathima Misriya and Jafar Sherief">
-
-<div class="caption">
-Fathima Misriya & Jafar Sherief · 03.01.2027
 </div>
 </div>
 </section>
@@ -240,74 +348,110 @@ Fathima Misriya & Jafar Sherief · 03.01.2027
 <!-- PARENTS -->
 <section>
 <div class="card">
-<div class="label">WITH THE BLESSINGS OF</div>
+<div class="inner">
+
+<div class="subtitle">WITH THE BLESSINGS OF</div>
 
 <h2 class="script">Our Families</h2>
 
 <div class="family">
+
 <div>
-<p class="gold">Bride's Parents</p>
+<p class="subtitle">BRIDE'S PARENTS</p>
 Mr. Muhammadali<br>
 Mrs. Jasmine Muhammadali
 </div>
 
 <div>
-<p class="gold">Groom's Parents</p>
-Mr. Abdul Azeez (Late)<br>
+<p class="subtitle">GROOM'S PARENTS</p>
+Mr. Abdul Azeez<br>
+<em>(Late)</em><br>
 Mrs. Nimmi Azeez
 </div>
+
 </div>
 
+<div class="ornament">✧</div>
+
 <p style="font-style:italic">
-With their love, duas and blessings
+With their love, blessings and duas.
 </p>
+
+</div>
 </div>
 </section>
 
 <!-- WEDDING DETAILS -->
 <section>
 <div class="card">
+<div class="inner">
 
-<div class="label">THE SPECIAL DAY</div>
+<div class="subtitle">THE SPECIAL DAY</div>
 
-<div class="date">Sunday, January 03, 2027</div>
+<h2 class="script">Our Nikah</h2>
 
-<p class="details">
-Nikkah at 11:30 AM
+<div class="wedding-date">
+Sunday, January 03, 2027
+</div>
+
+<p>Nikkah at 11:30 AM</p>
+
+<div class="ornament">— ❦ —</div>
+
+<div class="venue">
+Madrasa Hall, Kunnukara
+</div>
+
+<p style="color:#8a7768">
+Vayalkara, Kunnukara, Ernakulam
 </p>
-
-<hr style="width:60px;border:0;border-top:1px solid var(--gold)">
-
-<div class="date">Madrasa Hall, Kunnukara</div>
-
-<p>Vayalkara, Kunnukara, Ernakulam</p>
 
 <a class="action"
 href="https://maps.app.goo.gl/TBvnGJRirqFqCJp6A?g_st=aw"
 target="_blank">
-VIEW LOCATION ON MAP
+⌖ &nbsp; VIEW LOCATION ON MAP
 </a>
 
-<a class="action primary" href="#" onclick="addCalendar();return false">
-SAVE DATE TO CALENDAR
+<a class="action primary"
+href="#" onclick="addCalendar();return false">
+♡ &nbsp; SAVE DATE TO CALENDAR
 </a>
 
+</div>
 </div>
 </section>
 
 <!-- COUNTDOWN -->
 <section>
 <div class="card">
+<div class="inner">
 
-<div class="label">UNTIL OUR FOREVER BEGINS</div>
+<div class="subtitle">UNTIL OUR FOREVER BEGINS</div>
 
 <h2 class="script">Counting Down</h2>
 
 <div class="countdown">
-<div class="count"><strong id="days">00</strong><span>DAYS</span></div>
-<div class="count"><strong id="hours">00</strong><span>HOURS</span></div>
-<div class="count"><strong id="minutes">00</strong><span>MINS</span></div>
-<div class="count"><strong id="seconds">00</strong><span>SECS</span></div>
+
+<div class="countbox">
+<strong id="days">00</strong>
+<span>DAYS</span>
+</div>
+
+<div class="countbox">
+<strong id="hours">00</strong>
+<span>HOURS</span>
+</div>
+
+<div class="countbox">
+<strong id="minutes">00</strong>
+<span>MINS</span>
+</div>
+
+<div class="countbox">
+<strong id="seconds">00</strong>
+<span>SECS</span>
+</div>
+
 </div>
 
 <p style="font-style:italic">
@@ -315,14 +459,19 @@ May Allah bless our union with love,<br>
 peace and endless barakah.
 </p>
 
-<div class="names">Fathima & Jafar</div>
+<div class="names">
+Fathima <span class="gold">&</span> Jafar
+</div>
 
+<div class="ornament">❀</div>
+
+</div>
 </div>
 </section>
 
 <footer>
-<p>With love & duas</p>
-<div class="names">Fathima & Jafar</div>
+<div class="ornament">✧ ❀ ✧</div>
+With love & duas
 </footer>
 
 </main>
@@ -332,14 +481,16 @@ peace and endless barakah.
 </button>
 
 <script>
+
+// OPEN INVITATION
 function openInvitation(){
- document.getElementById("invitation").classList.remove("hidden");
- document.getElementById("invitation").scrollIntoView({
+ document.getElementById("pages").classList.remove("hidden");
+ document.getElementById("pages").scrollIntoView({
   behavior:"smooth"
  });
 }
 
-// Countdown
+// COUNTDOWN
 const weddingDate =
 new Date("2027-01-03T11:30:00+05:30").getTime();
 
@@ -358,11 +509,13 @@ function updateCountdown(){
  document.getElementById("seconds").textContent=
  Math.floor(t/1000)%60;
 }
+
 updateCountdown();
 setInterval(updateCountdown,1000);
 
-// Calendar
+// ADD TO CALENDAR
 function addCalendar(){
+
  const event=`BEGIN:VCALENDAR
 VERSION:2.0
 BEGIN:VEVENT
@@ -376,82 +529,159 @@ END:VCALENDAR`;
 
  const blob=new Blob([event],{type:"text/calendar"});
  const url=URL.createObjectURL(blob);
+
  const a=document.createElement("a");
  a.href=url;
  a.download="Fathima-Jafar-Nikah.ics";
  a.click();
+
  URL.revokeObjectURL(url);
 }
 
-// Original gentle ambient music
-let audioCtx,master,playing=false,timer;
+// SOFT ROMANTIC ORIGINAL AMBIENT MUSIC
+// No MP3 required. Music begins after user taps.
+
+let audioCtx;
+let master;
+let playing=false;
+let loopTimer;
+let melodyTimer;
 let chordIndex=0;
+let melodyIndex=0;
 
 const chords=[
- [261.63,329.63,392],
- [220,261.63,329.63],
- [174.61,220,261.63],
- [196,246.94,293.66]
+ [261.63,329.63,392.00],
+ [220.00,261.63,329.63],
+ [174.61,220.00,261.63],
+ [196.00,246.94,293.66]
 ];
 
-function tone(freq,time,duration,volume){
+// Gentle melody notes
+const melody=[
+ 523.25,493.88,392.00,329.63,
+ 392.00,440.00,392.00,329.63,
+ 293.66,329.63,392.00,440.00,
+ 392.00,329.63,261.63,293.66
+];
+
+function makeTone(freq,start,duration,volume,type){
+
  const osc=audioCtx.createOscillator();
  const gain=audioCtx.createGain();
 
- osc.type="sine";
- osc.frequency.value=freq;
+ osc.type=type||"sine";
+ osc.frequency.setValueAtTime(freq,start);
 
- gain.gain.setValueAtTime(0.0001,time);
- gain.gain.linearRampToValueAtTime(volume,time+1.2);
- gain.gain.setTargetAtTime(0.0001,time+duration-1,0.8);
+ gain.gain.setValueAtTime(0.0001,start);
+ gain.gain.exponentialRampToValueAtTime(
+  Math.max(volume,0.0002),start+0.35
+ );
+ gain.gain.setValueAtTime(
+  volume,start+duration*0.45
+ );
+ gain.gain.exponentialRampToValueAtTime(
+  0.0001,start+duration
+ );
 
  osc.connect(gain);
  gain.connect(master);
 
- osc.start(time);
- osc.stop(time+duration);
+ osc.start(start);
+ osc.stop(start+duration+0.1);
 }
 
-function playChord(){
+function playSoftChord(){
+
  if(!playing)return;
 
  const now=audioCtx.currentTime;
- const chord=chords[chordIndex++%4];
+ const chord=chords[chordIndex%chords.length];
 
- chord.forEach(f=>tone(f,now,8,0.018));
- tone(chord[1]*2,now+2,5,0.006);
+ // Warm, quiet sustained harmony
+ chord.forEach(freq=>{
+  makeTone(freq,now,6.8,0.012,"sine");
+ });
 
- timer=setTimeout(playChord,7000);
+ // Soft high notes
+ makeTone(chord[0]*2,now+0.8,4,0.004,"sine");
+ makeTone(chord[1]*2,now+2.4,3.5,0.003,"sine");
+
+ chordIndex++;
+
+ loopTimer=setTimeout(playSoftChord,6000);
+}
+
+function playMelodyNote(){
+
+ if(!playing)return;
+
+ const now=audioCtx.currentTime;
+ const note=melody[melodyIndex%melody.length];
+
+ // Gentle bell-like sine tone
+ makeTone(note,now,2.7,0.012,"sine");
+
+ // Occasional octave shimmer
+ if(melodyIndex%4===0){
+  makeTone(note*2,now+0.15,1.8,0.0025,"sine");
+ }
+
+ melodyIndex++;
+
+ melodyTimer=setTimeout(
+  playMelodyNote,
+  melodyIndex%4===0?1600:1150
+ );
 }
 
 async function toggleMusic(){
+
  if(!audioCtx){
-  audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+
+  audioCtx=new(
+   window.AudioContext||window.webkitAudioContext
+  )();
+
   master=audioCtx.createGain();
-  master.gain.value=0.7;
+
+  master.gain.value=0.0001;
   master.connect(audioCtx.destination);
  }
 
  await audioCtx.resume();
 
- const btn=document.getElementById("musicBtn");
+ const button=document.getElementById("musicBtn");
 
  if(!playing){
+
   playing=true;
-  btn.textContent="♫ Music On";
-  playChord();
+
+  master.gain.cancelScheduledValues(audioCtx.currentTime);
+  master.gain.setTargetAtTime(
+   0.65,audioCtx.currentTime,1.5
+  );
+
+  button.textContent="♫ Music On";
+
+  playSoftChord();
+  playMelodyNote();
+
  }else{
+
   playing=false;
-  clearTimeout(timer);
-  master.gain.setTargetAtTime(0,audioCtx.currentTime,0.2);
 
-  setTimeout(()=>{
-   if(!playing)master.gain.value=0.7;
-  },500);
+  clearTimeout(loopTimer);
+  clearTimeout(melodyTimer);
 
-  btn.textContent="♫ Music Off";
+  master.gain.cancelScheduledValues(audioCtx.currentTime);
+  master.gain.setTargetAtTime(
+   0.0001,audioCtx.currentTime,0.8
+  );
+
+  button.textContent="♫ Music Off";
  }
 }
+
 </script>
 
 </body>
