@@ -7,7 +7,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
 body {
   font-family: 'Cormorant Garamond', serif;
   background: radial-gradient(circle at top, #6b1422, #360810);
@@ -30,12 +29,12 @@ body {
 .welcome-box {
   max-width: 390px;
   width: 100%;
-  background: rgba(39, 5, 11, 0.92);
+  background: rgba(39, 5, 11, 0.94);
   border: 1.5px solid #c5a059;
   border-radius: 10px;
   padding: 36px 22px;
   color: #fff;
-  box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.55);
 }
 .bismillah-w { font-family: 'Amiri', serif; font-size: 1.5rem; color: #e8d3a3; margin-bottom: 10px; }
 .tag-w { font-family: 'Montserrat', sans-serif; font-size: 0.7rem; letter-spacing: 3px; color: #e8d3a3; text-transform: uppercase; margin-bottom: 14px; }
@@ -60,7 +59,7 @@ body {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 22px;
 }
 
 .page-card {
@@ -69,29 +68,7 @@ body {
   border-radius: 12px;
   padding: 30px 20px;
   text-align: center;
-  box-shadow: 0 20px 45px rgba(0,0,0,0.42);
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
-}
-.page-card.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.page-tag {
-  display: inline-block;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.62rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #6b1422;
-  background: #f5ede0;
-  border: 1px solid rgba(197,160,89,0.6);
-  padding: 4px 12px;
-  border-radius: 20px;
-  margin-bottom: 12px;
-  font-weight: 600;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.4);
 }
 
 .bismillah { font-family: 'Amiri', serif; font-size: 1.65rem; color: #6b1422; }
@@ -105,7 +82,7 @@ body {
 
 .std-section {
   max-width: 290px;
-  margin: 10px auto 6px;
+  margin: 6px auto;
   padding: 10px;
   background: #fff;
   border: 1.5px solid #c5a059;
@@ -140,7 +117,7 @@ body {
   border: 1px solid rgba(197,160,89,0.55);
   border-radius: 8px;
   padding: 20px 14px;
-  margin: 12px 0 16px;
+  margin: 6px 0 16px;
 }
 .date-txt { font-family: 'Cinzel', serif; font-size: 1.25rem; font-weight: 700; color: #6b1422; }
 .time-txt { font-size: 1.15rem; font-weight: 600; margin-top: 6px; }
@@ -227,7 +204,7 @@ body {
   <div class="welcome-box">
     <div class="bismillah-w">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
     <div class="tag-w">We Are Getting Married</div>
-    <div class="names-w">Fathima Misriya<span class="amp-w">&amp;</span>Jafar Sherief</div>
+    <div class="names-w">Fathima Misriya<span class="amp-w">&</span>Jafar Sherief</div>
     <div class="date-w">03 . 01 . 2027</div>
     <button class="open-btn" onclick="openCard()">Open Invitation</button>
   </div>
@@ -235,38 +212,31 @@ body {
 
 <button class="music-btn" id="mBtn" onclick="toggleAudio()">♪ Music On</button>
 
-<!-- Optional: If you upload music.mp3 to GitHub, it plays automatically -->
-<audio id="bgAudio" src="music.mp3" loop preload="auto"></audio>
-
 <div class="pages-stack">
 
-  <!-- PAGE 1: INVITATION -->
-  <section class="page-card visible">
-    <div class="page-tag">Page 1 • Invitation</div>
+  <section class="page-card">
     <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
     <div class="bismillah-sub">In the name of Allah, the Most Gracious, the Most Merciful</div>
 
     <p class="invite-txt">
-      We, <strong>Fathima Misriya &amp; Jafar Sherief</strong>, joyfully invite you to celebrate with us<br>
+      We, <strong>Fathima Misriya & Jafar Sherief</strong>, joyfully invite you to celebrate with us<br>
       as we tie the knot and begin our new life together.
     </p>
 
     <div class="couple-name">Fathima Misriya</div>
     <div class="parents">
-      <div class="parents-nm">Daughter of Mr. Muhammadali K.S. &amp; Mrs. Jasmine Muhammadali</div>
+      <div class="parents-nm">Daughter of Mr. Muhammadali K.S. & Mrs. Jasmine Muhammadali</div>
     </div>
 
     <div class="with-lbl">WITH</div>
 
     <div class="couple-name">Jafar Sherief</div>
     <div class="parents">
-      <div class="parents-nm">Son of Mr. Abdul Azeez(Late) &amp; Mrs. Nimmi Azeez</div>
+      <div class="parents-nm">Son of Mr. Abdul Azeez(Late) & Mrs. Nimmi Azeez</div>
     </div>
   </section>
 
-  <!-- PAGE 2: SAVE THE DATE PHOTO -->
   <section class="page-card">
-    <div class="page-tag">Page 2 • Save The Date</div>
     <div class="std-section">
       <img
         src="photo.jpg"
@@ -280,13 +250,11 @@ body {
         <div>Save the Date Photo</div>
         <div style="font-size:0.85rem; margin-top:4px;">Upload <strong>photo.jpg</strong> to GitHub</div>
       </div>
-      <div class="std-cap">Fathima Misriya &amp; Jafar Sherief • 03.01.2027</div>
+      <div class="std-cap">Fathima Misriya & Jafar Sherief • 03.01.2027</div>
     </div>
   </section>
 
-  <!-- PAGE 3: DATE & VENUE -->
   <section class="page-card">
-    <div class="page-tag">Page 3 • Date &amp; Venue</div>
     <div class="venue-box">
       <div class="date-txt">Sunday, January 03, 2027</div>
       <div class="time-txt">Nikkah at <strong>11:30 AM</strong></div>
@@ -306,9 +274,7 @@ body {
     </div>
   </section>
 
-  <!-- PAGE 4: LOCATION & DUA -->
   <section class="page-card">
-    <div class="page-tag">Page 4 • Location &amp; Dua</div>
     <div class="btns">
       <a class="btn btn-main" id="mapLink" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Madrasa+Hall+Kunnukara+Vayalkara+Ernakulam">View Location on Map</a>
       <button class="btn btn-sec" onclick="shareInvite()">Share Invitation</button>
@@ -323,16 +289,6 @@ body {
 </div>
 
 <script>
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
-  });
-}, { threshold: 0.12 });
-
-document.querySelectorAll('.page-card').forEach(card => observer.observe(card));
-
 function showStdPhoto() {
   document.getElementById("stdPhoto").style.display = "block";
   document.getElementById("stdPlaceholder").style.display = "none";
@@ -349,33 +305,32 @@ document.getElementById("qrImg").src = "https://api.qrserver.com/v1/create-qr-co
 
 let ctx = null, playing = false, timer = null, idx = 0;
 const freqList = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63, 220.00, 261.63, 329.63, 392.00, 349.23, 329.63, 293.66, 392.00];
-const bgAudio = document.getElementById('bgAudio');
 const mBtn = document.getElementById('mBtn');
 
 function tone(f) {
   if (!ctx || !playing) return;
-  const now = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
-  o.type = 'sine'; o.frequency.setValueAtTime(f, now);
-  g.gain.setValueAtTime(0.0001, now);
-  g.gain.exponentialRampToValueAtTime(0.08, now + 0.25);
-  g.gain.exponentialRampToValueAtTime(0.0001, now + 2.0);
-  o.connect(g); g.connect(ctx.destination);
-  o.start(now); o.stop(now + 2.1);
+  try {
+    const now = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(f, now);
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.exponentialRampToValueAtTime(0.09, now + 0.25);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+    o.connect(g);
+    g.connect(ctx.destination);
+    o.start(now);
+    o.stop(now + 2.3);
+  } catch (e) {}
 }
 
 function startAudio() {
   playing = true;
   mBtn.textContent = "♪ Mute";
-  if (bgAudio) {
-    bgAudio.play().catch(() => {});
-  }
-  if (!ctx) {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (AudioContextClass) ctx = new AudioContextClass();
-  }
-  if (ctx && ctx.state === 'suspended') {
-    ctx.resume().catch(() => {});
-  }
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx && !ctx) ctx = new AudioCtx();
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+  } catch (e) {}
   if (timer) clearInterval(timer);
   tone(freqList[idx]);
   idx = (idx + 1) % freqList.length;
@@ -385,13 +340,12 @@ function startAudio() {
       tone(freqList[idx]);
       idx = (idx + 1) % freqList.length;
     }
-  }, 1250);
+  }, 1300);
 }
 
 function stopAudio() {
   playing = false;
   mBtn.textContent = "♪ Music On";
-  if (bgAudio) bgAudio.pause();
   if (timer) { clearInterval(timer); timer = null; }
 }
 
@@ -405,16 +359,23 @@ function openCard() {
   startAudio();
 }
 
-const target = new Date("January 3, 2027 11:30:00 GMT+0530").getTime();
+const target = Date.parse("2027-01-03T11:30:00+05:30");
 function tick() {
   const diff = target - Date.now();
-  if (diff < 0) return;
+  if (isNaN(diff) || diff <= 0) {
+    document.getElementById('d').textContent = '00';
+    document.getElementById('h').textContent = '00';
+    document.getElementById('m').textContent = '00';
+    document.getElementById('s').textContent = '00';
+    return;
+  }
   document.getElementById('d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
   document.getElementById('h').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
   document.getElementById('m').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
   document.getElementById('s').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
 }
-setInterval(tick, 1000); tick();
+setInterval(tick, 1000);
+tick();
 
 function shareInvite() {
   const text = "We, Fathima Misriya & Jafar Sherief, invite you to our wedding on Sunday, January 3, 2027, at 11:30 AM at Madrasa Hall, Kunnukara.";
