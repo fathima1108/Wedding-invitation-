@@ -212,6 +212,10 @@ body {
 
 <button class="music-btn" id="mBtn" onclick="toggleAudio()">♪ Music On</button>
 
+<audio id="bgMusic" loop preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-piano-108998.mp3" type="audio/mpeg">
+</audio>
+
 <div class="pages-stack">
 
   <section class="page-card">
@@ -303,83 +307,67 @@ const mapsUrl = "https://www.google.com/maps/search/?api=1&query=Madrasa+Hall+Ku
 document.getElementById("mapLink").href = mapsUrl;
 document.getElementById("qrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(inviteUrl);
 
-let ctx = null, playing = false, timer = null, idx = 0;
-const freqList = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63, 220.00, 261.63, 329.63, 392.00, 349.23, 329.63, 293.66, 392.00];
-const mBtn = document.getElementById('mBtn');
-
-function tone(f) {
-  if (!ctx || !playing) return;
-  try {
-    const now = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = 'sine';
-    o.frequency.setValueAtTime(f, now);
-    g.gain.setValueAtTime(0.001, now);
-    g.gain.exponentialRampToValueAtTime(0.09, now + 0.25);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
-    o.connect(g);
-    g.connect(ctx.destination);
-    o.start(now);
-    o.stop(now + 2.3);
-  } catch (e) {}
-}
+const audioEl = document.getElementById("bgMusic");
+const mBtn = document.getElementById("mBtn");
+let isMusicPlaying = false;
 
 function startAudio() {
-  playing = true;
+  isMusicPlaying = true;
   mBtn.textContent = "♪ Mute";
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (AudioCtx && !ctx) ctx = new AudioCtx();
-    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
-  } catch (e) {}
-  if (timer) clearInterval(timer);
-  tone(freqList[idx]);
-  idx = (idx + 1) % freqList.length;
-  timer = setInterval(() => {
-    if (playing) {
-      if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
-      tone(freqList[idx]);
-      idx = (idx + 1) % freqList.length;
-    }
-  }, 1300);
+  if (audioEl) {
+    audioEl.volume = 0.7;
+    audioEl.play().catch(() => {});
+  }
 }
 
 function stopAudio() {
-  playing = false;
+  isMusicPlaying = false;
   mBtn.textContent = "♪ Music On";
-  if (timer) { clearInterval(timer); timer = null; }
+  if (audioEl) {
+    audioEl.pause();
+  }
 }
 
 function toggleAudio() {
-  if (playing) stopAudio();
+  if (isMusicPlaying) stopAudio();
   else startAudio();
 }
 
 function openCard() {
-  document.getElementById('welcome-overlay').classList.add('hide');
+  document.getElementById("welcome-overlay").classList.add("hide");
   startAudio();
 }
 
-const target = Date.parse("2027-01-03T11:30:00+05:30");
-function tick() {
-  const diff = target - Date.now();
-  if (isNaN(diff) || diff <= 0) {
-    document.getElementById('d').textContent = '00';
-    document.getElementById('h').textContent = '00';
-    document.getElementById('m').textContent = '00';
-    document.getElementById('s').textContent = '00';
+const weddingTarget = new Date(2027, 0, 3, 11, 30, 0).getTime();
+function updateCountdown() {
+  const now = new Date().getTime();
+  const diff = weddingTarget - now;
+
+  if (diff <= 0) {
+    document.getElementById("d").textContent = "00";
+    document.getElementById("h").textContent = "00";
+    document.getElementById("m").textContent = "00";
+    document.getElementById("s").textContent = "00";
     return;
   }
-  document.getElementById('d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-  document.getElementById('h').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-  document.getElementById('m').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-  document.getElementById('s').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+  document.getElementById("d").textContent = String(days).padStart(2, "0");
+  document.getElementById("h").textContent = String(hours).padStart(2, "0");
+  document.getElementById("m").textContent = String(mins).padStart(2, "0");
+  document.getElementById("s").textContent = String(secs).padStart(2, "0");
 }
-setInterval(tick, 1000);
-tick();
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
 
 function shareInvite() {
   const text = "We, Fathima Misriya & Jafar Sherief, invite you to our wedding on Sunday, January 3, 2027, at 11:30 AM at Madrasa Hall, Kunnukara.";
-  if (navigator.share) navigator.share({ title: 'Wedding Invitation', text, url: window.location.href }).catch(() => {});
+  if (navigator.share) navigator.share({ title: "Wedding Invitation", text, url: window.location.href }).catch(() => {});
   else window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + window.location.href), "_blank");
 }
 </script>
