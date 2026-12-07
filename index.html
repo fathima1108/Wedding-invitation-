@@ -310,15 +310,58 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
+var ctx = null;
 var soundOn = false;
+var noteTimer = null;
+var notePos = 0;
+var scale = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63, 220.00, 261.63, 329.63, 392.00, 349.23, 329.63, 293.66, 392.00];
+
+function playOneNote(freq) {
+  try {
+    if (!ctx || !soundOn) return;
+    var t = ctx.currentTime;
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.linearRampToValueAtTime(0.12, t + 0.22);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.9);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + 2.0);
+  } catch (e) {}
+}
+
+function startMelodyLoop() {
+  try {
+    var AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtor && !ctx) ctx = new AudioCtor();
+    if (ctx && ctx.state === "suspended") ctx.resume();
+  } catch (e) {}
+  try {
+    if (noteTimer) clearInterval(noteTimer);
+    playOneNote(scale[notePos]);
+    notePos = (notePos + 1) % scale.length;
+    noteTimer = setInterval(function() {
+      if (soundOn) {
+        try { if (ctx && ctx.state === "suspended") ctx.resume(); } catch (e) {}
+        playOneNote(scale[notePos]);
+        notePos = (notePos + 1) % scale.length;
+      }
+    }, 1200);
+  } catch (e) {}
+}
 
 function startSound() {
   soundOn = true;
   try { document.getElementById("mBtn").textContent = "♪ Mute"; } catch (e) {}
+  startMelodyLoop();
   try {
     var audio = document.getElementById("bgAudio");
     if (audio) {
-      audio.volume = 0.75;
+      audio.volume = 0.65;
       var p = audio.play();
       if (p && p.catch) p.catch(function() {});
     }
@@ -328,6 +371,12 @@ function startSound() {
 function stopSound() {
   soundOn = false;
   try { document.getElementById("mBtn").textContent = "♪ Music"; } catch (e) {}
+  try {
+    if (noteTimer) {
+      clearInterval(noteTimer);
+      noteTimer = null;
+    }
+  } catch (e) {}
   try {
     var audio = document.getElementById("bgAudio");
     if (audio) audio.pause();
